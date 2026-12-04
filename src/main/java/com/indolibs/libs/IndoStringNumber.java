@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 public class IndoStringNumber {
 
 	private final String[] indexVal;
-	private final String[] indexSeparator;
+	private String[] indexSeparator;
 	private char decimalSeparator = ',';
 	private char groupSeparator = '.';
 
