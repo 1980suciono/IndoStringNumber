@@ -25,6 +25,13 @@ public class IndoStringNumber {
 		};
 	}
 	
+	public IndoStringNumber(String[] indexSeparator) {
+		this();
+		if (indexSeparator != null && indexSeparator.length > 0) {
+			this.indexSeparator = indexSeparator;
+		}
+	}
+	
 	public IndoStringNumber useDecimalSeparator(char decimalSeparator){
 		if (decimalSeparator != '.' && decimalSeparator != ',') {
 			throw new IllegalArgumentException("decimalSeparator harus di '.' atau ','");
@@ -34,18 +41,23 @@ public class IndoStringNumber {
 		return this;
 	}
 	
-	public IndoStringNumber(String[] indexSeparator) {
-		this();
-		if (indexSeparator != null && indexSeparator.length > 0) {
-			this.indexSeparator = indexSeparator;
-		}
-	}
-
 	public double parseToJavaDouble(String strValue, char localeDecimalSeparator) {
 		String normalized = toNormalizedDecimalString(strValue, localeDecimalSeparator);
 		return new BigDecimal(normalized).doubleValue();
 	}
-
+	
+	public double parseToJavaDouble(String strValue){
+		return parseToJavaDouble(strValue,decimalSeparator);
+	}
+	
+	public String formatToLocaleString(String strValue, int commaDigit) {
+		return formatToLocaleString(strValue,decimalSeparator,commaDigit);
+	}
+	
+	public String formatToLocaleString(String strValue) {
+		return formatToLocaleString(strValue,decimalSeparator,2);
+	}
+	
 	public String formatToLocaleString(String strValue, char localeDecimalSeparator, int commaDigit) {
 		if (commaDigit < 0 || commaDigit > 20) {
 			throw new IllegalArgumentException("commaDigit harus di antara 0 sampai 20");
